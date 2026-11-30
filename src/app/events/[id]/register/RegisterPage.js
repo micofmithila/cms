@@ -29,7 +29,7 @@ const RegisterPage = () => {
         const performerOpen = data.isRegistrationOpen?.performer;
         const audienceOpen = data.isRegistrationOpen?.audience;
 
-        if (!performerOpen && !audienceOpen) {
+        if ((!performerOpen && !audienceOpen)) {
           toast.error('Registration is closed for this event.');
           router.push(`/events/${id}`);
           return;
@@ -264,6 +264,18 @@ const RegisterPage = () => {
             )}
           </div>
 
+          {tab === 'performer' ? (
+            <div className="py-8 text-center space-y-4">
+              <div className="text-5xl">🎤</div>
+              <h2 className="text-xl font-bold text-gray-800">Performer Registration</h2>
+              <p className="text-sm text-gray-600 max-w-md mx-auto">Please complete the performer registration form using the link below. It may include questions and content uploads required for your performance.</p>
+              {event.performerRegistrationUrl ? (
+                <a href={event.performerRegistrationUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-6 py-3 font-semibold text-white shadow-md hover:from-blue-700 hover:to-purple-700">Continue to Performer Registration ↗</a>
+              ) : (
+                <p className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">Performer registration link has not been added yet. Please contact the event organisers.</p>
+              )}
+            </div>
+          ) : (
           <form onSubmit={handleSubmit} className="space-y-5">
 
             {/* Common fields */}
@@ -470,6 +482,7 @@ const RegisterPage = () => {
             </div>
 
           </form>
+          )}
         </div>
 
       </div>

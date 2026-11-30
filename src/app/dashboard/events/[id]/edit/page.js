@@ -45,7 +45,7 @@ const EditEventPage = () => {
       try {
         const res = await fetch(`/api/events/${id}`);
         const data = await res.json();
-        setEventData(data);
+        setEventData({ registrationFormType: 'standard', performerRegistrationUrl: '', ...data });
         setChiefGuests(data.chiefGuests?.length ? data.chiefGuests : [""]);
         setImagesArray(data.imagesArray?.length ? data.imagesArray : [""]);
         setPerformerCategories(data.performerCategories || []);
@@ -156,6 +156,12 @@ const EditEventPage = () => {
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-8">
       <h1 className="text-2xl font-semibold">Edit Event</h1>
+
+      <div className="mb-6 rounded-xl border border-purple-200 bg-purple-50 p-4">
+        <label className="block text-sm font-medium text-purple-900 mb-1" htmlFor="performerRegistrationUrl">Performer Google Form URL</label>
+        <Input label="" id="performerRegistrationUrl" name="performerRegistrationUrl" type="url" placeholder="https://forms.gle/..." value={eventData.performerRegistrationUrl || ''} onChange={handleEventChange} />
+        <p className="text-xs text-purple-700 mt-1">Audience registration stays on this website. Performers will be redirected to this form.</p>
+      </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <Input label="Title" name="title" value={eventData.title} onChange={handleEventChange} required />

@@ -13,6 +13,8 @@ const EventsSchema = new mongoose.Schema({
     performer: { type: Boolean, default: false },
     audience: { type: Boolean, default: false },
   },
+  registrationFormType: { type: String, enum: ['standard', 'khissaPihaniEp8'], default: 'standard' },
+  performerRegistrationUrl: { type: String, default: '' },
   performerCategories: {
     type: [{ type: String }],
     default: [],

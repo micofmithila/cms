@@ -58,6 +58,8 @@ export async function PUT(req, { params }) {
       chiefGuests: Array.isArray(body.chiefGuests) ? body.chiefGuests : [],
       imagesArray: Array.isArray(body.imagesArray) ? body.imagesArray : [],
       performerCategories: Array.isArray(body.performerCategories) ? body.performerCategories : [],
+      registrationFormType: body.registrationFormType || 'standard',
+      performerRegistrationUrl: body.performerRegistrationUrl || '',
       'isRegistrationOpen.performer': body.isRegistrationOpen?.performer ?? false,
       'isRegistrationOpen.audience': body.isRegistrationOpen?.audience ?? false,
     };
